@@ -98,7 +98,7 @@ async function run() {
 
     // 8. 草稿提交后原位变成正式标签页
     await page.locator('[data-slot="draft-title"]').fill("E2E 条目")
-    await page.click('button:has-text("创建并打开")')
+    await page.click('button:has-text("创建会话")')
     await page.waitForTimeout(450)
     const afterPromote = await tabKeys(page)
     assert.equal(afterPromote.length, 4, "promotion keeps the tab count")

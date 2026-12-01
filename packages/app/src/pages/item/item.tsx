@@ -29,11 +29,7 @@ export function Item() {
           label="标签页操作"
           placement="start"
           size="small"
-          entries={[
-            { id: "close", label: "关闭标签页", keybind: "Ctrl+W", onSelect: () => tabs.close(key()) },
-            { id: "closeOthers", label: "关闭其他标签页", onSelect: () => tabs.closeOthers(key()) },
-            { id: "closeAfter", label: "关闭右侧标签页", onSelect: () => tabs.closeAfter(key()) },
-          ]}
+          entries={[{ id: "close", label: "关闭会话", keybind: "Ctrl+W", onSelect: () => tabs.close(key()) }]}
         />
 
         {/* 右侧留给后续工具按钮 */}

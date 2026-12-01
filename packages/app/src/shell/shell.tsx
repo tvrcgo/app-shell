@@ -32,7 +32,7 @@ export function Shell(props: ParentProps) {
   const vertical = () => appearance.tabLayout() === "vertical"
   const windows = () => platform.os === "windows"
 
-  const label = (tab: Tab) => (tab.type === "item" ? (items.find(tab.id)?.title ?? tab.id) : "未命名草稿")
+  const label = (tab: Tab) => (tab.type === "item" ? (items.find(tab.id)?.title ?? tab.id) : "新建会话")
 
   const openNewTab = () => tabs.openNew({ type: "draft", draftID: crypto.randomUUID() })
 

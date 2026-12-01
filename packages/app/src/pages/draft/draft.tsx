@@ -20,7 +20,7 @@ export function Draft() {
     if (!id) return
     const item = items.create(title())
 
-    // 草稿标签页原位变成会话标签页，位置不乱跳。
+    // 新建的会话在原位变成正式标签页，位置不乱跳。
     tabs.promoteDraft(id, item.id)
   }
 
@@ -30,9 +30,6 @@ export function Draft() {
         <form class="mx-auto flex w-[min(560px,100%)] flex-col gap-4" onSubmit={submit}>
           <div>
             <h1 class="text-[15px] font-semibold text-v2-text-text-base">新建会话</h1>
-            <p class="mt-1 text-[12px] text-v2-text-text-muted">
-              这是一个草稿标签页。提交后会原位变成会话标签页，草稿标记随之清除。
-            </p>
           </div>
 
           <label class="flex flex-col gap-1.5">
@@ -49,7 +46,7 @@ export function Draft() {
 
           <div class="flex items-center gap-2">
             <Button type="submit" variant="submit" disabled={title().trim().length === 0}>
-              创建并打开
+              创建会话
             </Button>
             <span class="text-[11px] text-v2-text-text-faint">{draftID()}</span>
           </div>

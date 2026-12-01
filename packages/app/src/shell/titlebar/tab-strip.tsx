@@ -171,7 +171,7 @@ export function TabStrip(props: TabStripProps) {
                 orientation={props.orientation}
                 avatarSeed={tab.type === "item" ? tab.id : undefined}
                 shortcut={held() && index() < 9 ? index() + 1 : undefined}
-                detail={tab.type === "item" ? tab.id : "草稿"}
+                detail={tab.type === "item" ? tab.id : "新建会话"}
                 dragging={drag()?.from === index()}
                 dropTarget={drag() !== undefined && drag()?.to === index() && drag()?.from !== index()}
                 onSelect={() => props.onSelect(tab)}

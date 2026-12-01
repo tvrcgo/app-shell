@@ -129,7 +129,7 @@ export function TabItem(props: TabItemProps) {
                 <Show
                   when={props.avatarSeed}
                   fallback={
-                    <span class="block size-4 rounded-[3px] border border-v2-border-border-muted" aria-hidden="true" />
+                    <span class="block size-4 rounded-[3px] border border-dashed border-v2-border-border-strong" aria-hidden="true" />
                   }
                 >
                   {(seed) => <ProjectAvatar seed={seed()} label={props.title} />}
