@@ -1,0 +1,9 @@
+packages:
+  - packages/*
+
+onlyBuiltDependencies:
+  - electron
+  - esbuild
+  - electron-winstaller
+  - "@tailwindcss/oxide"
+  - lightningcss

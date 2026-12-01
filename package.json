@@ -1,0 +1,20 @@
+{
+  "name": "app-shell",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.28.2",
+  "scripts": {
+    "dev": "pnpm --filter @app/desktop dev",
+    "build": "pnpm --filter @app/desktop build",
+    "build:win": "pnpm --filter @app/desktop build:win",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm --filter @app/app test",
+    "test:e2e": "pnpm --filter @app/desktop test:e2e"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": ["electron", "esbuild", "electron-winstaller", "@tailwindcss/oxide", "lightningcss"]
+  }
+}

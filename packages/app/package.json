@@ -1,0 +1,30 @@
+{
+  "name": "@app/app",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./desktop": "./src/desktop.ts",
+    "./vite": "./vite.js",
+    "./index.css": "./src/index.css"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@app/ui": "workspace:*",
+    "@solidjs/router": "1.0.0",
+    "solid-js": "1.9.20"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.3.5",
+    "happy-dom": "^21.0.4",
+    "tailwindcss": "4.3.5",
+    "typescript": "^5.9.3",
+    "vite": "7.3.8",
+    "vite-plugin-solid": "^2.11.14",
+    "vitest": "^3.2.4"
+  }
+}

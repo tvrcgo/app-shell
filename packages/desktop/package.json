@@ -1,0 +1,29 @@
+{
+  "name": "@app/desktop",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Electron 外壳：窗口、IPC、存储与渲染层引导",
+  "main": "./out/main/index.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "preview": "electron-vite preview",
+    "build:win": "electron-vite build && electron-builder --win --config electron-builder.yml",
+    "typecheck": "tsc -p tsconfig.json",
+    "test:e2e": "node e2e/app.mjs"
+  },
+  "devDependencies": {
+    "@app/app": "workspace:*",
+    "@app/ui": "workspace:*",
+    "@playwright/test": "^1.60.0",
+    "@solidjs/router": "1.0.0",
+    "@types/node": "^24.12.2",
+    "electron": "44.9.3",
+    "electron-builder": "^26.15.7",
+    "electron-vite": "5.0.0",
+    "solid-js": "1.9.20",
+    "typescript": "^5.9.3",
+    "vite": "7.3.8"
+  }
+}
