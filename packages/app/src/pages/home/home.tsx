@@ -1,4 +1,4 @@
-import { createMemo, createSignal, For, Show } from "solid-js"
+import { createMemo, createSignal, For, onCleanup, onMount, Show } from "solid-js"
 import { Icon } from "@app/ui/icon"
 import { useTabs } from "@/shell/tabs/tabs"
 import { tabKey } from "@/shell/tabs/model"
@@ -9,6 +9,17 @@ export function Home() {
   const tabs = useTabs()
   const items = useItems()
   const [query, setQuery] = createSignal("")
+
+  // 设计稿按 900 物理像素量：按当前缩放换算成 CSS 宽度，换屏/改缩放也能对上
+  const [dpr, setDpr] = createSignal(window.devicePixelRatio || 1)
+  const maxWidth = createMemo(() => `${Math.round(900 / dpr())}px`)
+
+  onMount(() => {
+    const update = () => setDpr(window.devicePixelRatio || 1)
+
+    window.addEventListener("resize", update)
+    onCleanup(() => window.removeEventListener("resize", update))
+  })
 
   const filtered = createMemo(() => {
     const keyword = query().trim().toLowerCase()
@@ -28,8 +39,9 @@ export function Home() {
   }
 
   return (
-    <div class="mx-auto flex h-full min-h-0 w-full max-w-[900px] flex-col overflow-y-auto px-6 py-5">
-      <div class="mt-2 mb-6 flex h-9 shrink-0 items-center gap-2 rounded-[8px] bg-v2-background-bg-layer-02 px-3 transition-colors focus-within:bg-v2-background-bg-layer-03">
+    <div class="flex h-full min-h-0 w-full flex-col overflow-y-auto px-10 py-8">
+      <div class="mx-auto flex w-full flex-col" style={{ "max-width": maxWidth() }}>
+        <div class="mt-2 mb-6 flex h-9 shrink-0 items-center gap-2 rounded-[8px] bg-v2-background-bg-layer-02 px-3 transition-colors focus-within:bg-v2-background-bg-layer-03">
         <Icon name="magnifying-glass" size="small" class="shrink-0 text-v2-icon-icon-muted" />
         <input
           data-slot="item-search"
@@ -112,6 +124,7 @@ export function Home() {
           </For>
         </ul>
       </Show>
+      </div>
     </div>
   )
 }
