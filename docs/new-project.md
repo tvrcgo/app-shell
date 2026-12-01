@@ -52,7 +52,7 @@ pnpm dev              # http://localhost:5173
 
 ## 4. 别动的部分
 
-- `packages/ui/src/styles/**`、`actions/*`、`icons/*`、`data-display/*`、`feedback/*`、`components/*` 与 `shell/titlebar/*.css` 是从 OpenCode 桌面端 vendor 的原文件（MIT）。要改样式请按它的 `data-slot` / `data-component` 钩子来，不要另起一套。
+- `packages/ui/src/styles/**`、`actions/*`、`icons/*`、`data-display/*`、`feedback/*`、`components/*` 与 `shell/titlebar/*.css` 是 MIT 许可的第三方组件原文件（见 `THIRD-PARTY-NOTICES.md`）。要改样式请按它的 `data-slot` / `data-component` 钩子来，不要另起一套。
 - `shell/tabs/model.ts` 是纯函数状态机，有单测；改语义要同步 `model.test.ts`。
 - RPC 契约是 main / preload / renderer 三方共用，改字段时三处一起改，否则编译不过（这是有意的）。
 

@@ -1,6 +1,6 @@
 # app-shell
 
-Electron + SolidJS 桌面外壳骨架。参照 OpenCode 桌面端的结构重写，不共享其代码。
+Electron + SolidJS 桌面外壳骨架。
 
 ## 架构
 
@@ -26,13 +26,13 @@ Electron + SolidJS 桌面外壳骨架。参照 OpenCode 桌面端的结构重写
 
 **命令表**：`{ id, title, keybind, run }` 一处注册，快捷键、命令面板、菜单共用。
 
-## 上游移植
+## 第三方组件
 
-`packages/ui/src/styles/**`、`packages/ui/src/actions/{button,icon-button}`、`data-display/{keybind,project-avatar}`、`feedback/activity-ring`、`components/{spinner,resize-handle}`、`icons/{catalog,registry,icon}`，以及 `packages/app/src/shell/titlebar/{tab-nav,titlebar}.css` 都是 OpenCode 桌面端（MIT）的原文件，直接 vendor 进来，只改了 import 路径。
+`packages/ui/src/styles/**`、`packages/ui/src/actions/{button,icon-button}`、`data-display/{keybind,project-avatar}`、`feedback/activity-ring`、`components/{spinner,resize-handle}`、`icons/{catalog,registry,icon}`，以及 `packages/app/src/shell/titlebar/{tab-nav,titlebar}.css` 是 MIT 许可的第三方组件原文件（署名见 `THIRD-PARTY-NOTICES.md`），直接 vendor 进来，只改了 import 路径。
 
-- 改样式时先看这些文件里的选择器与 `data-*` 钩子，按上游的方式调，不要另起一套。
-- 组件 TSX 保持上游的 `data-component` / `data-slot` / `data-variant` 结构，否则 CSS 不生效。
-- 上游文件不要就地改成我们的风格，升级时按文件重新 vendor。
+- 改样式时先看这些文件里的选择器与 `data-*` 钩子，顺着既有结构调，不要另起一套。
+- 组件 TSX 保持 `data-component` / `data-slot` / `data-variant` 结构，否则 CSS 不生效。
+- 这些文件不要就地改成我们自己的风格，升级时按文件重新 vendor。
 
 ## 项目共识
 
