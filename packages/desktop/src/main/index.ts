@@ -9,6 +9,11 @@ const storage = new Storage()
 function bootstrap() {
   app.setAppUserModelId("ai.appshell.desktop")
 
+  // 开发期可选开放 CDP，便于量取真实窗口里的布局（APP_SHELL_CDP=9222 pnpm dev）
+  if (!app.isPackaged && process.env.APP_SHELL_CDP) {
+    app.commandLine.appendSwitch("remote-debugging-port", process.env.APP_SHELL_CDP)
+  }
+
   app.whenReady().then(() => {
     nativeTheme.themeSource = "system"
     installMenu()
